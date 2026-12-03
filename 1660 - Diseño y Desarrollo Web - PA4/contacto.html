@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Solicita cotización de obras al óleo, retratos o proyectos artísticos en El Rincón del Arte, San Juan de Lurigancho.">
+  <title>Contacto y Cotización | El Rincón del Arte</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,400&family=Poppins:wght@300;400;500;600;700&display=swap">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ============ CABECERA / MENÚ BOOTSTRAP ============ -->
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-arte sticky-top" aria-label="Navegación principal">
+      <div class="container">
+        <a class="navbar-brand logo-arte" href="index.html">
+          <i class="fa-solid fa-palette"></i> El Rincón <span>del Arte</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menú de navegación">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menuPrincipal">
+          <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+            <li class="nav-item"><a class="nav-link" href="index.html"><i class="fa-solid fa-compass me-1"></i>Inicio</a></li>
+            <li class="nav-item"><a class="nav-link" href="nosotros.html"><i class="fa-solid fa-user-astronaut me-1"></i>Nosotros</a></li>
+            <li class="nav-item"><a class="nav-link" href="productos.html"><i class="fa-solid fa-brush me-1"></i>Obras</a></li>
+            <li class="nav-item"><a class="nav-link active" href="contacto.html"><i class="fa-solid fa-paper-plane me-1"></i>Contacto</a></li>
+            <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+              <a class="btn btn-arte btn-sm" href="productos.html">Ver Catálogo</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <div class="hero-pagina-arte" style="background-image: url('img/azulflor.jpeg');">
+      <div class="container">
+        <h1>Ponte en Contacto</h1>
+        <p class="lead mb-2">Solicita una cotización estimada o coordina los detalles de tu obra personalizada.</p>
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb breadcrumb-arte">
+            <li class="breadcrumb-item"><a href="index.html">Inicio</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Contacto</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ FORMULARIO DE COTIZACIÓN + INFORMACIÓN DEL ESTUDIO ============ -->
+    <section>
+      <div class="container">
+        <div class="row g-5">
+          <!-- Formulario mejorado -->
+          <article class="col-lg-7 reveal">
+            <div class="caja-form-arte">
+              <span class="subtit-arte">Atención Personalizada</span>
+              <h2 class="h3 mb-2">Solicitud de Cotización</h2>
+              <p class="text-muted mb-4">Completa los datos de tu obra o consulta. El monto final se evalúa según medidas, materiales y tipo de encargo.</p>
+
+              <!-- Zona de feedback accesible -->
+              <div id="mensajeForm" aria-live="polite"></div>
+
+              <form id="formContacto" class="form-arte needs-validation" novalidate>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label for="nombre" class="form-label">Nombre completo <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" id="nombre" name="nombre" placeholder="Ej. Ana Torres" autocomplete="name" required minlength="3">
+                    <div class="invalid-feedback">Ingresa tu nombre (mínimo 3 caracteres).</div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="correo" class="form-label">Correo electrónico <span class="text-danger">*</span></label>
+                    <input type="email" class="form-control" id="correo" name="correo" placeholder="ana@ejemplo.com" autocomplete="email" required>
+                    <div class="invalid-feedback">Ingresa un correo electrónico válido.</div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="telefono" class="form-label">Teléfono / WhatsApp</label>
+                    <input type="tel" class="form-control" id="telefono" name="telefono" placeholder="987 654 321" autocomplete="tel" pattern="[0-9 +]{9,15}">
+                    <div class="invalid-feedback">Ingresa un número válido (9 a 15 caracteres).</div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="servicio" class="form-label">Técnica o servicio <span class="text-danger">*</span></label>
+                    <select class="form-select" id="servicio" name="servicio" required>
+                      <option value="" selected disabled>Selecciona una opción</option>
+                      <option value="paisaje">Paisaje al Óleo</option>
+                      <option value="bodegon">Bodegón Floral</option>
+                      <option value="retrato">Retrato o Dibujo a Lápiz / Carboncillo</option>
+                      <option value="personalizado">Proyecto Expresionista / Personalizado</option>
+                    </select>
+                    <div class="invalid-feedback">Selecciona la técnica de tu interés.</div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="formato" class="form-label">Formato estimado del lienzo o papel</label>
+                    <select class="form-select" id="formato" name="formato">
+                      <option value="Pequeño (40 x 50 cm)" selected>Pequeño (40 x 50 cm)</option>
+                      <option value="Estándar (50 x 70 cm)">Estándar (50 x 70 cm)</option>
+                      <option value="Mediano (60 x 80 cm)">Mediano (60 x 80 cm)</option>
+                      <option value="Grande (100 x 120 cm)">Grande (100 x 120 cm)</option>
+                      <option value="Medida personalizada">Medida personalizada</option>
+                    </select>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="canal" class="form-label">Medio preferido de respuesta</label>
+                    <select class="form-select" id="canal" name="canal">
+                      <option value="WhatsApp" selected>WhatsApp</option>
+                      <option value="Correo electrónico">Correo electrónico</option>
+                      <option value="Llamada telefónica">Llamada telefónica</option>
+                    </select>
+                  </div>
+
+                  <div class="col-12">
+                    <div class="d-flex justify-content-between align-items-center">
+                      <label for="mensaje" class="form-label mb-1">Detalles del encargo o consulta <span class="text-danger">*</span></label>
+                      <small class="text-muted"><span id="contadorChars">0</span> / 500</small>
+                    </div>
+                    <textarea class="form-control" id="mensaje" name="mensaje" rows="4" maxlength="500" placeholder="Cuéntanos paleta de colores, temática, medidas deseadas, materiales o el nombre de la obra..." required minlength="10"></textarea>
+                    <div class="invalid-feedback">Describe tu solicitud con al menos 10 caracteres.</div>
+                  </div>
+
+                  <div class="col-12">
+                    <div class="form-check">
+                      <input class="form-check-input" type="checkbox" id="acepto" required>
+                      <label class="form-check-label" for="acepto">
+                        Acepto el uso de mis datos únicamente para responder esta solicitud de cotización.
+                      </label>
+                      <div class="invalid-feedback">Debes aceptar para enviar la solicitud.</div>
+                    </div>
+                  </div>
+
+                  <div class="col-12 d-flex flex-wrap gap-2">
+                    <button type="submit" class="btn btn-arte">
+                      <i class="fa-solid fa-paper-plane me-1"></i> Enviar Solicitud
+                    </button>
+                    <button type="reset" class="btn btn-outline-secondary rounded-pill px-4" id="btnLimpiarForm">
+                      Limpiar
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </article>
+
+          <!-- Información del estudio y tabla de tarifas referenciales -->
+          <aside class="col-lg-5 reveal">
+            <h2 class="h3 mb-3">Información del Estudio</h2>
+            <div class="card card-arte p-4 mb-4">
+              <ul class="list-unstyled mb-0">
+                <li class="mb-3"><i class="fa-solid fa-location-dot text-danger me-2"></i><strong>Ubicación:</strong> San Juan de Lurigancho, Lima - Perú</li>
+                <li class="mb-3"><i class="fa-solid fa-phone text-danger me-2"></i><strong>Teléfono / WhatsApp:</strong> +51 987 654 321</li>
+                <li class="mb-3"><i class="fa-solid fa-envelope text-danger me-2"></i><strong>Correo:</strong> agneshinostroza@gmail.com</li>
+                <li class="mb-0"><i class="fa-solid fa-clock text-danger me-2"></i><strong>Horario:</strong> Lunes a Sábado: 9:00 - 19:00</li>
+              </ul>
+            </div>
+
+            <!-- Tabla de valores referenciales -->
+            <div class="tabla-arte table-responsive mb-4">
+              <table class="table mb-0 align-middle">
+                <caption class="px-3">Valores referenciales orientativos (sujetos a medidas, soporte y detalle)</caption>
+                <thead>
+                  <tr>
+                    <th>Técnica</th>
+                    <th>Formato base</th>
+                    <th>Plazo aprox.</th>
+                    <th>Estimado desde</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Paisaje al Óleo</strong></td>
+                    <td>40 x 50 cm</td>
+                    <td>5 - 7 días</td>
+                    <td>Desde S/ 350</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Bodegón Floral</strong></td>
+                    <td>60 x 80 cm</td>
+                    <td>10 - 12 días</td>
+                    <td>Desde S/ 650</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Retrato / Lápiz</strong></td>
+                    <td>50 x 70 cm</td>
+                    <td>4 - 6 días</td>
+                    <td>Desde S/ 280</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Expresionista</strong></td>
+                    <td>100 x 120 cm</td>
+                    <td>15 - 20 días</td>
+                    <td>Desde S/ 1,200</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="alert alert-arte" role="alert">
+              <i class="fa-solid fa-circle-info me-1"></i>
+              <strong>Presupuesto a medida:</strong> los montos son referenciales y pueden variar según materiales, bastidor o complejidad de la obra.
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MAPA DE UBICACIÓN ============ -->
+    <section class="seccion-bloque">
+      <div class="container">
+        <div class="titulo-seccion reveal">
+          <h2>Ubicación del Taller</h2>
+          <p>Nos encontramos en San Juan de Lurigancho, Lima.</p>
+        </div>
+        <div class="mapa-arte reveal">
+          <iframe
+            title="Mapa de ubicación de El Rincón del Arte en San Juan de Lurigancho, Lima"
+            src="https://www.google.com/maps?q=San+Juan+de+Lurigancho,+Lima&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ PIE DE PÁGINA ============ -->
+  <footer>
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-4">
+          <h5><i class="fa-solid fa-palette me-1"></i> El Rincón del Arte</h5>
+          <p>Estudio de pintura y dibujo de autor de Agnes Hinostroza en San Juan de Lurigancho, Lima.</p>
+          <div class="redes-arte">
+            <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://wa.me/51987654321" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+          </div>
+        </div>
+        <div class="col-6 col-md-4">
+          <h5>Navegación</h5>
+          <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="nosotros.html">Nosotros</a></li>
+            <li><a href="productos.html">Obras y Servicios</a></li>
+            <li><a href="contacto.html">Contacto</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-4">
+          <h5>Contacto Directo</h5>
+          <ul>
+            <li><i class="fa-solid fa-location-dot me-1"></i> San Juan de Lurigancho, Lima - Perú</li>
+            <li><i class="fa-solid fa-phone me-1"></i> +51 987 654 321</li>
+            <li><i class="fa-solid fa-envelope me-1"></i> agneshinostroza@gmail.com</li>
+          </ul>
+        </div>
+      </div>
+      <div class="copy-arte">
+        <p class="mb-0">&copy; <span class="anio">2026</span> El Rincón del Arte. Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <a class="flotante-wa" href="https://wa.me/51987654321" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+  <button id="btnArriba" aria-label="Volver arriba"><i class="fa-solid fa-arrow-up"></i></button>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
